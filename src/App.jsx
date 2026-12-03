@@ -30,6 +30,7 @@
 
 /* --- YOUR IMPORTS GO HERE --- */
 import { useMemo, useState, useEffect } from "react";
+import ShoppingCart from "./components/ShoppingCart";
 
 
 // STEP 2: Create and export the App component
@@ -60,7 +61,7 @@ import { useMemo, useState, useEffect } from "react";
 
 export default function App() {
     const [cartOpen, setCartOpen] = useState(false); 
-    const [castItems, setCartItems] = useState({});
+    const [cartItems, setCartItems] = useState({});
     const [theme, setTheme] = useState(() => {
         if (typeof window === "undefined") return "light";
         const savedTheme = window.localStorage.getItem("theme");
@@ -82,7 +83,7 @@ export default function App() {
             const exsisting = current.find((item) => item.id === product.id);
             if (exsisting) {
                 return current.map((item) => 
-                    item.id === product.id ? { ...item, qty: item.qty + 1 } ; item,
+                    item.id === product.id ? { ...item, qty: item.qty + 1 } : item,
                 );
             }
 
@@ -114,6 +115,13 @@ export default function App() {
     return (
         <div className="app">
             {/* shopping cart */}
+            <ShoppingCart
+                isOpen={cartOpen}
+                onToggleCart={toggleCart}
+                items={cartItems}
+                updateQty={updateCartQty}
+                removeItem={removeFromCart}
+                />
 
             {/* Navbar */}
 
@@ -133,7 +141,7 @@ export default function App() {
 
             {/* Footer */}
 
-            
+
         </div>
     )
 }
