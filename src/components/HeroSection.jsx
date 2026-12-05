@@ -164,8 +164,46 @@ export default function HeroSection() {
                 </Button>
             </motion.div>
 
-            
+            {/* Trust indiators */}
+            <motion.div
+                className="hero-trust"
+                initial={ {opacity: 0, y: 20} }     
+                animate={ {opacity: 1, y: 0} }
+                transition={ {duration: 0.6, delay: 1.1} }
+            >
+                <span>★★★★★ 4.9/5 from 2,400+ customers</span>                
+                <span className="hero-trust-divide>|</span>
+                <span>Free shipping on orders over $50</span>
+            </motion.div>
+        </div>
+
+        {/* right - hero beans image */}
+        <div className="hero-art-container">
+                <motion.img
+                className="hero-art"
+                src={heroBeans}
+                alt="Premium coffee beans"
+                style={{ scale: imgScale, opacity: imgOpacity, y: imgY }}
+                initial={ {opacity: 0, scale: 0.8, x: 60} }
+                animate={ {opacity: 1, scale: 1.35, x: 0} }
+                transition={ {duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] } }
+            />
+            {/* floating price badge */}
+            <motion.div
+                className="hero-floating-badge"
+                initial={ {opacity: 0, scale: 0.5 } }
+                animate={ {opacity: 1, scale: 1} }
+                transition={ {duration: 0.6, delay: 1.2
+                type: "spring",
+                stiffness: 200 
+            }}
+            >
+                <span className="hero-floating-badge-label">FROM </span>
+                <span className="hero-floating-badge-price">$14.99 </span>
+                <span className="hero-floating-badge-label">per bag</span>
+
+            </motion.div>
         </div>
     </>
-    )    
-}
+    );
+    }
