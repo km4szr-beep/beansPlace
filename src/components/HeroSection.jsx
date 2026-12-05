@@ -119,7 +119,7 @@ export default function HeroSection() {
 
             <motion.h1
                 className="h1-stack"
-                style={{ margin: 0, perspective: 600px }}
+                style={{ margin: 0, perspective: "600px" }}
                 variants={textVariants}
                 initial="hidden"
                 animate="visible"
@@ -172,7 +172,7 @@ export default function HeroSection() {
                 transition={ {duration: 0.6, delay: 1.1} }
             >
                 <span>★★★★★ 4.9/5 from 2,400+ customers</span>                
-                <span className="hero-trust-divide>|</span>
+                <span className="hero-trust-divide">|</span>
                 <span>Free shipping on orders over $50</span>
             </motion.div>
         </div>
@@ -193,7 +193,7 @@ export default function HeroSection() {
                 className="hero-floating-badge"
                 initial={ {opacity: 0, scale: 0.5 } }
                 animate={ {opacity: 1, scale: 1} }
-                transition={ {duration: 0.6, delay: 1.2
+                transition={ {duration: 0.6, delay: 1.2,
                 type: "spring",
                 stiffness: 200 
             }}
