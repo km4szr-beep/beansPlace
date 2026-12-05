@@ -31,7 +31,7 @@
 /* --- YOUR IMPORTS GO HERE --- */
 import { useMemo, useState, useEffect } from "react";
 import ShoppingCart from "./components/ShoppingCart";
-
+import NavBar from "./components/NavBar";
 
 // STEP 2: Create and export the App component
 // Use: export default function App() { ... }
@@ -58,48 +58,47 @@ import ShoppingCart from "./components/ShoppingCart";
 /* --- YOUR COMPONENT CODE GOES HERE --- */
 
 
-
 export default function App() {
-    const [cartOpen, setCartOpen] = useState(false); 
-    const [cartItems, setCartItems] = useState({});
+    const [cartOpen, setCartOpen] = useState(false);
+    const [cartItems, setCartItems] = useState([]);
     const [theme, setTheme] = useState(() => {
         if (typeof window === "undefined") return "light";
         const savedTheme = window.localStorage.getItem("theme");
         if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
         return window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
+            ? "dark"
+            : "light";
     });
 
-    useEffect (() => {
+    useEffect(() => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         window.localStorage.setItem("theme", theme);
     }, [theme]);
 
-    const toggleCart = () => setCartOpen((open) =>!open);
-    
+    const toggleCart = () => setCartOpen((open) => !open);
+
     const addToCart = (product) => {
         setCartItems((current) => {
-            const exsisting = current.find((item) => item.id === product.id);
-            if (exsisting) {
-                return current.map((item) => 
+            const existing = current.find((item) => item.id === product.id);
+            if (existing) {
+                return current.map((item) =>
                     item.id === product.id ? { ...item, qty: item.qty + 1 } : item,
                 );
             }
 
-            return[...current, { ...product, qty: 1}];
+            return [...current, { ...product, qty: 1 }];
         });
     };
 
     const updateCartQty = (id, delta) => {
-        setCartItems((current) => 
-        current
-            .map((item) =>
-            item.id === id
-                ? { ...item, qty: Math.max(0, item.qty + delta) }
-                : item,         
-        )
-        .filter((item) => item.qty > 0),
+        setCartItems((current) =>
+            current
+                .map((item) =>
+                    item.id === id
+                        ? { ...item, qty: Math.max(0, item.qty + delta) }
+                        : item,
+                )
+                .filter((item) => item.qty > 0),
         );
     };
 
@@ -114,22 +113,30 @@ export default function App() {
 
     return (
         <div className="app">
-            {/* shopping cart */}
-            <ShoppingCart
+            {/* Shopping Cart */}
+            <ShoppingCart 
                 isOpen={cartOpen}
                 onToggleCart={toggleCart}
                 items={cartItems}
                 updateQty={updateCartQty}
                 removeItem={removeFromCart}
-                />
+            />
 
-            {/* Navbar */}
+            {/* NAVBAR */}
+            <NavBar 
+                toggleCart={toggleCart}
+                cartCount={cartCount}
+                theme={theme}
+                onToggleTheme={() =>
+                    setTheme((current) => (current === "light" ? "dark" : "light"))
+                }
+            />
 
-            {/* hero */}
+            {/* Hero */}
 
-            {/* ribbon ticker */}
+            {/* Ribbon Ticker */}
 
-            {/* features / Carosel */}
+            {/* Features / Carousel */}
 
             {/* Product Showcase */}
 
@@ -143,5 +150,5 @@ export default function App() {
 
 
         </div>
-    )
+    );
 }

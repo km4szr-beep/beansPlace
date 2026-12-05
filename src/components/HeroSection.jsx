@@ -29,7 +29,10 @@
 // Import reusable UI components: Button and Badge
 
 /* --- YOUR IMPORTS GO HERE --- */
-
+import {motion, useScroll, useTransform} from "framer-motion";
+import heroBeans from "../assets/hero-beans.png";
+import Button from "./ui/Button";
+import Badge from "./ui/Badge";
 
 // STEP 2: Animation Variants (outside the component)
 // Create two objects that define how text animates:
@@ -83,3 +86,86 @@
 //   - Floating price badge (circular badge showing "FROM $14.99 per bag")
 
 /* --- YOUR COMPONENT CODE GOES HERE --- */
+const textVariants = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.12 } }
+};
+
+const wordVariant = {
+    hidden: { opacity: 0, y: 60, rotateX: -40 },
+    visible: {
+        opacity: 1, y: 0, rotateX: 0,
+        transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }
+    }
+};
+
+export default function HeroSection() {
+    const { scrollY } = useScroll();
+    const imgScale = useTransform(scrollY, [0, 600], [1.35, 0.9]);
+    const imgOpacity = useTransform(scrollY, [0, 500], [1, 0]);
+    const imgY = useTransform(scrollY, [0, 600], [0, 100]);
+
+    return (
+        <>
+        {/* left - text column */}
+        <div id="home" className="hero-text-column" >
+            <motion.div
+                initial={ {opacity: 0, y: 20} }
+                animate={ {opacity: 1, y: 0} }
+                transition={ {duration: 0.6, delay: 0.2} }
+            >
+                <Badge>Premium Coffee Beans — Roasted Fresh Daily</Badge>
+            </motion.div>
+
+            <motion.h1
+                className="h1-stack"
+                style={{ margin: 0, perspective: 600px }}
+                variants={textVariants}
+                initial="hidden"
+                animate="visible"
+            >
+                <motion.span variants={wordVariant} style={{ display: "inline-block" }}>YOUR PLACE</motion.span>
+                <br />
+                <motion.span className="muted" variants={wordVariant}>FOR COFFEE</motion.span>
+                <br />
+                <motion.span variants={wordVariant}>BREWING</motion.span>
+            </motion.h1>
+
+            <motion.p
+                className="lead"
+                style={ {marginBottom: 18} }
+                initial={ {opacity: 0, y: 20} }
+                animate={ {opacity: 1, y: 0} }
+                transition={ {duration: 0.6, delay: 0.6} }
+            >
+                Farm-to-cuo single-origin beans from Ethopia, Colombia, and beyond. 
+                Freshly roasted in small batches and shipped directly to your door within 48
+                hours.
+            </motion.p>
+
+            <motion.div
+                className="lead"
+                style={ {marginBottom: 18} }
+                initial={ {opacity: 0, y: 20} }
+                animate={ {opacity: 1, y: 0} }
+                transition={ {duration: 0.5, delay: 0.8} }
+            >
+                <Button
+                varient="accent"
+                size="lg"
+                className="shadow-md"
+                onClick={() => 
+                    document.getElementById("shop")?.scrollIntoView({ 
+                        behavior: "smooth" 
+                    })
+                }
+                >
+                SHOP COFFEE 
+                </Button>
+            </motion.div>
+
+            
+        </div>
+    </>
+    )    
+}
