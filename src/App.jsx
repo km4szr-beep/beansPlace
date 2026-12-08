@@ -33,6 +33,8 @@ import { useMemo, useState, useEffect } from "react";
 import ShoppingCart from "./components/ShoppingCart";
 import NavBar from "./components/NavBar";
 import HeroSection from "./components/HeroSection";
+import RibbonTicker from "./components/RibbonTicker";
+import FeaturesSection from "./components/FeaturesSection";
 
 // STEP 2: Create and export the App component
 // Use: export default function App() { ... }
@@ -142,8 +144,12 @@ export default function App() {
 
 
             {/* Ribbon Ticker */}
+            <RibbonTicker />
 
             {/* Features / Carousel */}
+            <section classname="features bg-features" id="shop">
+                <FeaturesSection />
+            </section>
 
             {/* Product Showcase */}
 
