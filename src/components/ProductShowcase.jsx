@@ -109,9 +109,9 @@ export default function ProductShowcase({ products = [], addToCart }) {
     return (
         <div className="product-showcase">
             <ScrollReveal animation="fadeup">
-                <badge cariant="accent" className="mb-4">
+                <Badge cariant="accent" className="mb-4">
                     Currated Selection
-                </badge>
+                </Badge>
             </ScrollReveal>
 
             <ScrollReveal animation="fadeup" delay={0.1}>

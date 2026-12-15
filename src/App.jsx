@@ -38,6 +38,7 @@ import FeaturesSection from "./components/FeaturesSection";
 import ProductShowcase from "./components/ProductShowcase";
 import CtaSection from "./components/CtaSection";
 import AboutSection from "./components/AboutSection";
+import ContactSection from "./components/ContactSection";
 
 import imgEthiopianHarrar from "./assets/Ethiopian-Harrar-Bag.png";
 import imgColombiaSupremo from "./assets/Colombian-Supremo-Bag.png";
@@ -219,7 +220,7 @@ export default function App() {
             <RibbonTicker />
 
             {/* Features / Carousel */}
-            <section classname="features bg-features" id="shop">
+            <section className="features bg-features" id="shop">
                 <FeaturesSection />
             </section>
 
@@ -242,7 +243,7 @@ export default function App() {
             {/* Contact */}
 
             <section className="bg-cta" id="contact">
-
+                <ContactSection />
             </section>
 
             {/* Footer */}
