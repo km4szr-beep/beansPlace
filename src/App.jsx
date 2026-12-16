@@ -39,6 +39,7 @@ import ProductShowcase from "./components/ProductShowcase";
 import CtaSection from "./components/CtaSection";
 import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
+import FooterSection from "./components/FooterSection";
 
 import imgEthiopianHarrar from "./assets/Ethiopian-Harrar-Bag.png";
 import imgColombiaSupremo from "./assets/Colombian-Supremo-Bag.png";
@@ -247,7 +248,9 @@ export default function App() {
             </section>
 
             {/* Footer */}
-                <scetion className="bg-footer"></scetion>
+                <scetion className="bg-footer">
+                    <FooterSection />
+                </scetion>
 
         </div>
     );
