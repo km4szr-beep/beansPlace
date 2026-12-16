@@ -163,7 +163,7 @@ function LocationMap() {
             const map = L.map(mapRef.current, {
                 center: [lat, lng],
                 zoom: 14, 
-                scrollWheelZoom: false,
+                scrollWheelZoom: true,
                 ZoomControl: true,
                 attributionControl: true,
             });
@@ -194,7 +194,7 @@ function LocationMap() {
 
             L.marker([lat, lng], { icon })
                 .addTo(map)
-                .blindPopup(
+                .bindPopup(
                     `<div style="font-family:var(--font-body);text-align:center;padding:4px 0;">
                     <strong style="font-size:15px;color:#1e1714;">Beans Place</strong>
                     <span style="font-size:13px;color:#6b5c4f;">Strasburg, CO 80136</span>
