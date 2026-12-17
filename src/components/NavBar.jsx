@@ -34,6 +34,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import logo from "../assets/Beans_logo.png";
 import Button from "./ui/Button";
 
+function trackLiquidPointer(event) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--liquid-x", `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty("--liquid-y", `${event.clientY - bounds.top}px`);
+}
+
 // STEP 2: Create and export the NavBar component
 // export default function NavBar() { ... }
 //
@@ -120,10 +126,18 @@ export default function NavBar({ toggleCart, theme, onToggleTheme }) {
 
                 {/* Desktop Nav */}
                 <nav className="nav-links hidden items-center gap-10 md:flex">
-                    <a href="#home">Home</a>
-                    <a href="#shop">Shop Coffee</a>
-                    <a href="#about">Our Story</a>
-                    <a href="#contact">Contact</a>
+                    <a href="#home" className="liquid-nav-control" onPointerMove={trackLiquidPointer}>
+                        <span className="liquid-nav-label">Home</span>
+                    </a>
+                    <a href="#shop" className="liquid-nav-control" onPointerMove={trackLiquidPointer}>
+                        <span className="liquid-nav-label">Shop Coffee</span>
+                    </a>
+                    <a href="#about" className="liquid-nav-control" onPointerMove={trackLiquidPointer}>
+                        <span className="liquid-nav-label">Our Story</span>
+                    </a>
+                    <a href="#contact" className="liquid-nav-control" onPointerMove={trackLiquidPointer}>
+                        <span className="liquid-nav-label">Contact</span>
+                    </a>
                 </nav>
 
                 {/* Desktop CTA */}
@@ -134,12 +148,21 @@ export default function NavBar({ toggleCart, theme, onToggleTheme }) {
                             theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
                         }
                         onClick={onToggleTheme}
-                        className="theme-toggle-btn"
+                        onPointerMove={trackLiquidPointer}
+                        className="theme-toggle-btn liquid-nav-control"
                     >
-                        {theme === "dark" ? "☀️" : "🌙"}
+                        <span className="liquid-nav-label">
+                            {theme === "dark" ? "☀️" : "🌙"}
+                        </span>
                     </button>
-                    <Button variant="accent" size="sm" onClick={toggleCart}>
-                        Order Now
+                    <Button
+                        variant="accent"
+                        size="sm"
+                        className="liquid-nav-control"
+                        onClick={toggleCart}
+                        onPointerMove={trackLiquidPointer}
+                    >
+                        <span className="liquid-nav-label">Order Now</span>
                     </Button>
                 </div>
                 <button
@@ -175,30 +198,34 @@ export default function NavBar({ toggleCart, theme, onToggleTheme }) {
                             <a 
                             href="#home"
                             onClick={closeMenu}
-                            className="text-base font-semibold"
+                            onPointerMove={trackLiquidPointer}
+                            className="text-base font-semibold liquid-nav-control mobile-nav-control"
                             >
-                                Home
+                                <span className="liquid-nav-label">Home</span>
                             </a>
                             <a 
                             href="#shop"
                             onClick={closeMenu}
-                            className="text-base font-semibold"
+                            onPointerMove={trackLiquidPointer}
+                            className="text-base font-semibold liquid-nav-control mobile-nav-control"
                             >
-                                Shop Coffee
+                                <span className="liquid-nav-label">Shop Coffee</span>
                             </a>
                             <a 
                             href="#about"
                             onClick={closeMenu}
-                            className="text-base font-semibold"
+                            onPointerMove={trackLiquidPointer}
+                            className="text-base font-semibold liquid-nav-control mobile-nav-control"
                             >
-                                Our Story
+                                <span className="liquid-nav-label">Our Story</span>
                             </a>
                             <a 
                             href="#contact"
                             onClick={closeMenu}
-                            className="text-base font-semibold"
+                            onPointerMove={trackLiquidPointer}
+                            className="text-base font-semibold liquid-nav-control mobile-nav-control"
                             >
-                                Contact
+                                <span className="liquid-nav-label">Contact</span>
                             </a>
 
                             <button
@@ -209,21 +236,25 @@ export default function NavBar({ toggleCart, theme, onToggleTheme }) {
                                     : "Switch to dark mode"
                                 }
                                 onClick={onToggleTheme}
-                                className="theme-toggle-btn w-full justify-center"
+                                onPointerMove={trackLiquidPointer}
+                                className="theme-toggle-btn liquid-nav-control mobile-nav-control w-full justify-center"
                             >
-                                {theme === "dark" ? "Switch to light" : " Switch to dark"}
+                                <span className="liquid-nav-label">
+                                    {theme === "dark" ? "Switch to light" : " Switch to dark"}
+                                </span>
                             </button>
 
                             <Button
                                 variant="accent"
                                 size="sm"
-                                className="mt-2 w-full"
+                                className="liquid-nav-control mobile-nav-control mt-2 w-full"
                                 onClick={() => {
                                     toggleCart();
                                     closeMenu();
                                 }}
+                                onPointerMove={trackLiquidPointer}
                             >
-                                Order Now
+                                <span className="liquid-nav-label">Order Now</span>
                             </Button>
                         </nav>
                     </motion.div>

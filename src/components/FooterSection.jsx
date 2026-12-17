@@ -34,6 +34,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import Separator from "./ui/Separator";
 import logo from "../assets/Beans_logo.png";
+import coffeeBeanMarker from "../assets/coffee-bean-marker.png";
 import ScrollReveal from "./ui/ScrollReveal";
 
 // STEP 2: Navigation data (outside the component)
@@ -179,20 +180,18 @@ function LocationMap() {
 
             // Custom Marker
             const icon = L.divIcon({
-                className: "leaflet-map-pin",
-                html: `<div style="
-                    width:36px;height:36px;border-radius:50%;
-                    background:linear-gradient(135deg,var(--amber),var(--amber-dark));
-                    display:flex;align-items:center;justify-content:center;
-                    box-shadow:0 4px 14px rgba(212,146,42,0.5);
-                    border:3px solid var(--cream);
-                    "><svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5'><path d='M15 10.5a3 3 0 11-6 0 3 3 0 016 0z'/><path d='M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z'/></svg></div>`,
-                iconSize: [36, 36], 
-                iconAnchor: [18, 36],
-                popupAnchor: [0, -38],
+                className: "leaflet-coffee-bean",
+                html: `<img src="${coffeeBeanMarker}" alt="" width="40" height="40" />`,
+                iconSize: [40, 40],
+                iconAnchor: [20, 20],
+                popupAnchor: [0, -22],
             });
 
-            L.marker([lat, lng], { icon })
+            L.marker([lat, lng], {
+                icon,
+                title: "Beans Place",
+                alt: "Beans Place marker",
+            })
                 .addTo(map)
                 .bindPopup(
                     `<div style="font-family:var(--font-body);text-align:center;padding:4px 0;">
@@ -229,7 +228,7 @@ export default function FooterSection() {
         <footer className="footer">
             <div className="mx-auto max-w-7xl px-6 pb-8 pt-16 sm:pt-24 lg:px-8 lg:pt-32 2xl:max-w-400">
                 {/* Map  */}
-                <ScrollReveal animation="fadeup">
+                <ScrollReveal animation="fadeUp">
                     <LocationMap />
                 </ScrollReveal>
 

@@ -29,8 +29,10 @@
 // Import reusable UI components: Button and Badge
 
 /* --- YOUR IMPORTS GO HERE --- */
+import { useEffect, useState } from "react";
 import {motion, useScroll, useTransform} from "framer-motion";
 import heroBeans from "../assets/hero-beans.png";
+import heroCoffee from "../assets/hero-coffee-anime.svg";
 import Button from "./ui/Button";
 import Badge from "./ui/Badge";
 
@@ -105,6 +107,14 @@ export default function HeroSection() {
     const imgOpacity = useTransform(scrollY, [0, 500], [1, 0]);
     const imgY = useTransform(scrollY, [0, 600], [0, 100]);
 
+    // Show the bean picture first, then switch to the coffee animation after 2 seconds
+    const [showAnimation, setShowAnimation] = useState(false);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setShowAnimation(true), 3000);
+        return () => clearTimeout(timer);
+    }, []);
+
     return (
         <>
         {/* left - text column */}
@@ -138,7 +148,7 @@ export default function HeroSection() {
                 animate={ {opacity: 1, y: 0} }
                 transition={ {duration: 0.6, delay: 0.6} }
             >
-                Farm-to-cuo single-origin beans from Ethopia, Colombia, and beyond. 
+                Farm-to-cup single-origin beans from Ethopia, Colombia, and beyond. 
                 Freshly roasted in small batches and shipped directly to your door within 48
                 hours.
             </motion.p>
@@ -177,17 +187,35 @@ export default function HeroSection() {
             </motion.div>
         </div>
 
-        {/* right - hero beans image */}
+        {/* right - bean picture that fades into the coffee animation */}
         <div className="hero-art-container">
-                <motion.img
+            {/* the wrapper handles the entrance and scroll effects for both images */}
+            <motion.div
                 className="hero-art"
-                src={heroBeans}
-                alt="Premium coffee beans"
-                style={{ scale: imgScale, opacity: imgOpacity, y: imgY }}
+                style={{ scale: imgScale, opacity: imgOpacity, y: imgY, flexShrink: 0 }}
                 initial={ {opacity: 0, scale: 0.8, x: 60} }
                 animate={ {opacity: 1, scale: 1.35, x: 0} }
                 transition={ {duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] } }
-            />
+            >
+                <motion.img
+                    src={heroBeans}
+                    alt="Premium coffee beans"
+                    style={{ width: "100%" }}
+                    animate={{ opacity: showAnimation ? 0 : 1 }}
+                    transition={{ duration: 3 }}
+                />
+                {/* added only when the timer fires, so its loop starts from the beginning */}
+                {showAnimation && (
+                    <motion.img
+                        src={heroCoffee}
+                        alt="Coffee beans flying into a grinder, then brewing into a cup"
+                        style={{ position: "absolute", inset: 0, width: "100%" }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 3 }}
+                    />
+                )}
+            </motion.div>
             {/* floating price badge */}
             <motion.div
                 className="hero-floating-badge"

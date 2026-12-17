@@ -36,6 +36,7 @@ import HeroSection from "./components/HeroSection";
 import RibbonTicker from "./components/RibbonTicker";
 import FeaturesSection from "./components/FeaturesSection";
 import ProductShowcase from "./components/ProductShowcase";
+import CoffeeQuiz from "./components/CoffeeQuiz";
 import CtaSection from "./components/CtaSection";
 import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
@@ -80,6 +81,12 @@ const productCatalog =[
         price: 18.99,
         roast: "Medium",
         notes: "Blueberry, dark chocolate, wine",
+        flavorProfiles: ["fruity", "bold"],
+        acidity: 4,
+        aroma: 5,
+        aftertaste: 4,
+        body: 4,
+        sweetness: 4,
         image: imgEthiopianHarrar,
         badge: "Best Seller"
     },
@@ -90,6 +97,12 @@ const productCatalog =[
         price: 16.99,
         roast: "Medium Dark",
         notes: "Caramel, nutty smooth finish",
+        flavorProfiles: ["smooth"],
+        acidity: 2,
+        aroma: 4,
+        aftertaste: 4,
+        body: 3,
+        sweetness: 4,
         image: imgColombiaSupremo,
         badge: null
     },
@@ -100,6 +113,12 @@ const productCatalog =[
         price: 21.99,
         roast: "Light",
         notes: "Bright citrus, black currant, floral",
+        flavorProfiles: ["fruity", "floral"],
+        acidity: 5,
+        aroma: 5,
+        aftertaste: 4,
+        body: 3,
+        sweetness: 3,
         image: imgKenyaAA,
         badge: "Staff Pick"
     },
@@ -110,6 +129,12 @@ const productCatalog =[
         price: 34.99,
         roast: "Light",
         notes: "Jasmine, bergamot, tropical fruit ",
+        flavorProfiles: ["floral", "fruity"],
+        acidity: 4,
+        aroma: 5,
+        aftertaste: 5,
+        body: 2,
+        sweetness: 4,
         image: imgPanamaGeisha,
         badge: "Limited"
     },
@@ -120,6 +145,12 @@ const productCatalog =[
         price: 29.99,
         roast: "Medium",
         notes: "Brown sugar, macadamia, mild aciddity",
+        flavorProfiles: ["smooth"],
+        acidity: 2,
+        aroma: 4,
+        aftertaste: 4,
+        body: 3,
+        sweetness: 4,
         image: imgKona,
         badge: null
     },
@@ -130,6 +161,12 @@ const productCatalog =[
         price: 17.99,
         roast: "Dark",
         notes: "Cocoa, spice, and smoky sweetness",
+        flavorProfiles: ["bold", "smooth"],
+        acidity: 1,
+        aroma: 4,
+        aftertaste: 4,
+        body: 5,
+        sweetness: 3,
         image: imgGuatemalaAntigua,
         badge: "New"
     }
@@ -229,6 +266,9 @@ export default function App() {
             <section className="bg-cta">
                 <ProductShowcase products={productCatalog} addToCart={addToCart} />
             </section>
+
+            {/* Coffee finder */}
+            <CoffeeQuiz products={productCatalog} addToCart={addToCart} />
 
             {/* CTA */}
             <section className="bg-cta">
